@@ -1,0 +1,182 @@
+<!DOCTYPE html><html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order WhatsApp Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body {
+  margin:0;
+  font-family:'Poppins', sans-serif;
+  background: radial-gradient(circle at top, #0f172a, #020617);
+  color: white;
+}
+.container {
+  max-width: 520px;
+  margin: auto;
+  padding: 20px;
+}
+.header{
+  text-align:center;
+  margin-bottom:20px;
+}
+.header h2{
+  font-size:22px;
+}
+.card {
+  background: rgba(30,41,59,0.8);
+  backdrop-filter: blur(10px);
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 16px;
+  box-shadow: 0 0 15px rgba(34,197,94,0.2);
+  transition: 0.3s;
+}
+.card:hover{
+  transform: scale(1.03);
+}
+button {
+  background: linear-gradient(135deg,#22c55e,#16a34a);
+  border: none;
+  padding: 10px 15px;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight:600;
+}
+button:hover{
+  opacity:0.9;
+}
+.notif {
+  position: fixed;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #22c55e;
+  padding: 10px 20px;
+  border-radius: 10px;
+  display: none;
+  font-size:14px;
+  box-shadow:0 0 10px rgba(0,0,0,0.3);
+}
+.wa-float{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#22c55e;
+  padding:15px;
+  border-radius:50%;
+  font-size:20px;
+  cursor:pointer;
+  box-shadow:0 0 10px rgba(0,0,0,0.4);
+}
+.search{
+  width:100%;
+  padding:10px;
+  border-radius:10px;
+  border:none;
+  margin-bottom:15px;
+}
+.badge{
+  background: gold;
+  color:black;
+  padding:3px 8px;
+  border-radius:8px;
+  font-size:12px;
+}
+</style>
+</head>
+<body><div class="notif" id="notif"></div><div class="container">
+  <div class="header">
+    <h2>👋 Halo Kak, Selamat Datang 🎉</h2>
+    <p>🔥 Pilih paket favorit kamu & langsung order 🚀</p>
+  </div>  <input type="text" id="search" class="search" placeholder="🔍 Cari paket...">  <div id="list"></div>  <div class="card">
+    <h3>🌟 Keuntungan Beli Di Sini</h3>
+    <p>✅ Proses cepat & aman</p>
+    <p>⚡ Respon super cepat</p>
+    <p>🚀 Tanpa antri, langsung gas!</p>
+    <p>🎁 Bonus member pasti ada</p>
+  </div>
+</div><div class="wa-float" onclick="contact()">💬</div><audio id="notifSound" src="https://www.soundjay.com/buttons/sounds/button-3.mp3"></audio>
+
+<script>
+const phone = "639752925414";
+
+const products = [
+  {harga:"5K", member:"50 Member"},
+  {harga:"6K", member:"60 Member"},
+  {harga:"7K", member:"70 Member"},
+  {harga:"8K", member:"80 Member"},
+  {harga:"9K", member:"90 Member"},
+  {harga:"10K", member:"100 Member"},
+  {harga:"15K", member:"150 Member"},
+  {harga:"20K", member:"200 Member"},
+  {harga:"25K", member:"250 Member"},
+  {harga:"30K", member:"300 Member"},
+  {harga:"35K", member:"350 Member"},
+  {harga:"40K", member:"400 Member"},
+  {harga:"45K", member:"450 Member"},
+  {harga:"50K", member:"513 Member ⭐", best:true},
+  {harga:"100K", member:"FULL MEMBER 💯", best:true}
+];
+
+const list = document.getElementById("list");
+
+function render(data){
+  list.innerHTML = "";
+  data.forEach(p => {
+    const div = document.createElement("div");
+    div.className = "card";
+    div.innerHTML = `
+      <h3>💰 ${p.harga} ${p.best?'<span class="badge">BEST</span>':''}</h3>
+      <p>👥 ${p.member}</p>
+      <button onclick="order('${p.harga}','${p.member}')">🛒 Klik Beli</button>
+    `;
+    list.appendChild(div);
+  });
+}
+
+render(products);
+
+function order(harga, member){
+  const text = `Halo kak saya mau order ${member} (${harga})`;
+  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`);
+}
+
+function contact(){
+  window.open(`https://wa.me/${phone}`);
+}
+
+// Search
+const search = document.getElementById("search");
+search.addEventListener("input", ()=>{
+  const val = search.value.toLowerCase();
+  const filtered = products.filter(p =>
+    p.harga.toLowerCase().includes(val) ||
+    p.member.toLowerCase().includes(val)
+  );
+  render(filtered);
+});
+
+// Fake notif
+const names = ["Budi","Andi","Rizky","Siti","Dewi","Agus","Rina","Putra","Fajar","Lina","Asep","Wawan","Ilham","Nanda"];
+
+function showNotif(){
+  const notif = document.getElementById("notif");
+  const sound = document.getElementById("notifSound");
+  const name = names[Math.floor(Math.random()*names.length)];
+  const product = products[Math.floor(Math.random()*products.length)];
+
+  notif.innerText = `🔥 ${name} baru saja membeli ${product.member}`;
+  notif.style.display = "block";
+  sound.play();
+
+  setTimeout(()=>{
+    notif.style.display = "none";
+  },3000);
+}
+
+setInterval(showNotif,4000);
+</script></body>
+</html>
